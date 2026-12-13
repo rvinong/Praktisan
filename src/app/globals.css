@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Praktisan design tokens.
+ * Hues sampled from the official logo and the painted court (see ../brand/BRAND.md).
+ * Replace with exact values once original logo files are supplied.
+ */
+:root {
+  /* Brand */
+  --night: #22083f; /* Court at night: deepest surface, footer, menu */
+  --ink: #2b0b57; /* Body text; badge lettering */
+  --purple: #6b3fb4; /* Wordmark purple; primary actions */
+  --violet: #9c45bf; /* Wordmark gradient end */
+  --lilac: #efe4ff; /* Badge light fill; soft surfaces */
+  --paper: #fbf9fe; /* Page background */
+  --court: #0a6aa1; /* Court playing surface blue, deepened for 4.5:1 text contrast */
+  --ball: #cffa77; /* Ball lime: small accents and CTAs on dark only */
+
+  /* shadcn semantic mapping */
+  --radius: 0.75rem;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--purple);
+  --primary-foreground: #ffffff;
+  --secondary: var(--lilac);
+  --secondary-foreground: var(--ink);
+  --muted: #f3eefa;
+  --muted-foreground: #5b4a75;
+  --accent: var(--lilac);
+  --accent-foreground: var(--ink);
+  --destructive: #c0263d;
+  --border: #e2d6f3;
+  --input: #d6c7ec;
+  --ring: var(--purple);
+  /* Small brand marks such as required-field asterisks */
+  --mark: var(--purple);
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-ink: var(--ink);
+  --color-purple: var(--purple);
+  --color-violet: var(--violet);
+  --color-lilac: var(--lilac);
+  --color-paper: var(--paper);
+  --color-court: var(--court);
+  --color-ball: var(--ball);
+  --color-mark: var(--mark);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-big-shoulders);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+
+  /* Display scale: condensed headlines need tight leading */
+  --text-display-xl: clamp(3.25rem, 2rem + 6vw, 7rem);
+  --text-display-xl--line-height: 0.9;
+  --text-display-lg: clamp(2.5rem, 1.75rem + 3.5vw, 4.5rem);
+  --text-display-lg--line-height: 0.95;
+  --text-display-md: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-display-md--line-height: 1;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/*
+ * Dark surfaces. They swap the colour tokens rather than setting literal
+ * colours, so everything inside (shadcn parts, form fields, focus rings)
+ * adapts by itself: text turns white, muted text light, errors pink, focus
+ * rings and marks lime. bg-background on the same element resolves to the
+ * surface colour too.
+ */
+@utility surface-night {
+  --background: var(--night);
+  --foreground: #ffffff;
+  --muted-foreground: rgb(255 255 255 / 0.68);
+  --destructive: #ffb3be;
+  --ring: var(--ball);
+  --mark: var(--ball);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Court-blue band. Muted text stays near-white to keep 4.5:1 contrast on blue. */
+@utility surface-court {
+  --background: var(--court);
+  --foreground: #ffffff;
+  --muted-foreground: rgb(255 255 255 / 0.92);
+  --destructive: #ffd0d6;
+  --ring: var(--ball);
+  --mark: var(--ball);
+  background-color: var(--background);
+  color: var(--foreground);
+}
