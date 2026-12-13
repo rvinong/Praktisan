@@ -2,6 +2,16 @@
 
 Hosting: Vercel. Framework: Next.js 16. Functions region: Singapore (`sin1`, set in `vercel.json`).
 
+## Current setup
+
+| Item | Value |
+| --- | --- |
+| Repository | https://github.com/rvinong/Praktisan (branch `main`) |
+| Vercel project | `praktisan` (account `rvinong`, Hobby plan) |
+| Production URL | https://praktisan.vercel.app (public) |
+| Deploys | Every push to `main` deploys to production; other branches get preview URLs (preview URLs require a Vercel login) |
+| Not yet configured | Resend variables, firewall rule, custom domain (sections 2 to 5) |
+
 ## 1. Choose the account and plan
 
 Vercel's **Hobby plan is for personal, non-commercial use only**. A website for a business such as Praktisan needs either:
